@@ -1,14 +1,18 @@
 databases:
   - name: parcelbridge-db
+    plan: free
 services:
   - type: web
     name: parcelbridge-api
     runtime: node
+    plan: free
     buildCommand: npm install --include=dev && npm run build
-    startCommand: npx prisma migrate deploy && npm start
+    startCommand: npx prisma db push --schema=schema.prisma && npm start
     envVars:
       - key: DATABASE_URL
-        fromDatabase: { name: parcelbridge-db, property: connectionString }
+        fromDatabase:
+          name: parcelbridge-db
+          property: connectionString
       - key: PAYSTACK_MODE
         value: test
       - key: PAYSTACK_TEST_SECRET_KEY
