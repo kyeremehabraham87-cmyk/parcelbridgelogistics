@@ -1,0 +1,300 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+enum Role {
+  CUSTOMER
+  SUPER_ADMIN
+  OPERATIONS_ADMIN
+  VERIFICATION_REVIEWER
+  DELIVERY_AGENT
+}
+enum VerificationStatus {
+  NOT_SUBMITTED
+  PENDING_REVIEW
+  VERIFIED
+  REJECTED
+  RESUBMISSION_REQUIRED
+}
+enum OrderStatus {
+  AWAITING_PAYMENT
+  PAYMENT_CONFIRMED
+  AWAITING_HANDOVER
+  COLLECTED
+  IN_TRANSIT
+  OUT_FOR_DELIVERY
+  DELIVERED
+  DELIVERY_FAILED
+  CANCELLED
+  RETURNED
+  REFUND_PENDING
+  REFUNDED
+}
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+enum Service {
+  COLLECT
+  DROPOFF
+}
+enum RateType {
+  PICKUP
+  DELIVERY
+  DROPOFF
+  ROUTE
+  SURCHARGE
+}
+model User {
+  id String @id @default(cuid())
+  fullName String
+  email String @unique
+  phone String @unique
+  passwordHash String
+  role Role @default(CUSTOMER)
+  active Boolean @default(true)
+  emailVerifiedAt DateTime?
+  termsAcceptedAt DateTime
+  mfaSecretEnc String?
+  verificationStatus VerificationStatus @default(NOT_SUBMITTED)
+  sessions Session[]
+  tokens AuthToken[]
+  verifications Verification[]
+  orders Order[]
+  addresses Address[]
+  notifications Notification[]
+  tickets Ticket[]
+  createdAt DateTime @default(now())
+}
+model Session {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  tokenHash String @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+model AuthToken {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  purpose String
+  tokenHash String @unique
+  expiresAt DateTime
+  usedAt DateTime?
+  createdAt DateTime @default(now())
+}
+model Verification {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  portraitKey String
+  idFrontKey String
+  idBackKey String?
+  consentAt DateTime
+  consentVersion String
+  providerRef String?
+  status VerificationStatus @default(PENDING_REVIEW)
+  deleteAfter DateTime?
+  reviews Review[]
+  createdAt DateTime @default(now())
+}
+model Review {
+  id String @id @default(cuid())
+  verificationId String
+  verification Verification @relation(fields: [verificationId], references: [id])
+  reviewerId String
+  decision VerificationStatus
+  reason String?
+  createdAt DateTime @default(now())
+}
+model Region {
+  id String @id @default(cuid())
+  name String @unique
+  active Boolean @default(true)
+  zones Zone[]
+  createdAt DateTime @default(now())
+}
+model Zone {
+  id String @id @default(cuid())
+  regionId String
+  region Region @relation(fields: [regionId], references: [id])
+  name String
+  active Boolean @default(true)
+  offices Office[]
+  createdAt DateTime @default(now())
+}
+model Office {
+  id String @id @default(cuid())
+  zoneId String
+  zone Zone @relation(fields: [zoneId], references: [id])
+  name String
+  address String
+  hours String
+  instructions String?
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+}
+model Rate {
+  id String @id @default(cuid())
+  type RateType
+  originZoneId String?
+  destZoneId String?
+  code String?
+  amountPesewas Int
+  effectiveFrom DateTime
+  effectiveTo DateTime?
+  createdById String
+  createdAt DateTime @default(now())
+}
+model Address {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  label String
+  zoneId String
+  line String
+  landmark String?
+  digitalAddress String?
+  lat Float?
+  lng Float?
+  createdAt DateTime @default(now())
+}
+model Order {
+  id String @id @default(cuid())
+  reference String @unique
+  trackingNumber String @unique
+  customerId String
+  customer User @relation(fields: [customerId], references: [id])
+  service Service
+  status OrderStatus @default(AWAITING_PAYMENT)
+  officeId String?
+  sender Json
+  pickup Json?
+  recipient Json
+  destination Json
+  preferredPickupAt DateTime?
+  priceSnapshot Json
+  totalPesewas Int
+  deliveryCodeHash String?
+  parcels Parcel[]
+  history StatusHistory[]
+  payments Payment[]
+  assignments Assignment[]
+  createdAt DateTime @default(now())
+}
+model Parcel {
+  id String @id @default(cuid())
+  orderId String
+  order Order @relation(fields: [orderId], references: [id])
+  name String
+  description String
+  category String
+  quantity Int @default(1)
+  weightGrams Int?
+  declaredValuePesewas Int?
+  images ParcelImage[]
+  createdAt DateTime @default(now())
+}
+model ParcelImage {
+  id String @id @default(cuid())
+  parcelId String
+  parcel Parcel @relation(fields: [parcelId], references: [id])
+  storageKey String
+  createdAt DateTime @default(now())
+}
+model StatusHistory {
+  id String @id @default(cuid())
+  orderId String
+  order Order @relation(fields: [orderId], references: [id])
+  status OrderStatus
+  actorId String?
+  note String?
+  createdAt DateTime @default(now())
+}
+model Assignment {
+  id String @id @default(cuid())
+  orderId String
+  order Order @relation(fields: [orderId], references: [id])
+  agentId String
+  endedAt DateTime?
+  createdAt DateTime @default(now())
+}
+model Payment {
+  id String @id @default(cuid())
+  orderId String
+  order Order @relation(fields: [orderId], references: [id])
+  reference String @unique
+  amountPesewas Int
+  currency String @default("GHS")
+  status PaymentStatus @default(PENDING)
+  paidAt DateTime?
+  receiptNumber String? @unique
+  refunds Refund[]
+  createdAt DateTime @default(now())
+}
+model Refund {
+  id String @id @default(cuid())
+  paymentId String
+  payment Payment @relation(fields: [paymentId], references: [id])
+  amountPesewas Int
+  reason String
+  providerRef String?
+  status String
+  requestedById String
+  createdAt DateTime @default(now())
+}
+model Notification {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  title String
+  body String
+  readAt DateTime?
+  createdAt DateTime @default(now())
+}
+model Ticket {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  subject String
+  status String @default("OPEN")
+  messages Message[]
+  createdAt DateTime @default(now())
+}
+model Message {
+  id String @id @default(cuid())
+  ticketId String
+  ticket Ticket @relation(fields: [ticketId], references: [id])
+  authorId String
+  body String
+  createdAt DateTime @default(now())
+}
+model Setting {
+  id String @id @default(cuid())
+  key String @unique
+  value Json
+  createdAt DateTime @default(now())
+}
+model AuditLog {
+  id String @id @default(cuid())
+  actorId String?
+  action String
+  entity String
+  entityId String?
+  ip String?
+  createdAt DateTime @default(now())
+}
+model DeliveryRequest {
+  id String @id @default(cuid())
+  reference String @unique
+  status String @default("RECEIVED")
+  details Json
+  history Json
+  createdAt DateTime @default(now())
+}

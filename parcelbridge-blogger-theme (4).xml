@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<title><data:view.title.escaped/></title>
+<b:include data='blog' name='all-head-content'/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2310233F' d='M32 2C19 2 9 12 9 25c0 16 23 37 23 37s23-21 23-37C55 12 45 2 32 2z'/%3E%3Cpath fill='%2300B8A9' d='M18 17h28v20H18z'/%3E%3Cpath fill='none' stroke='%23FFB547' stroke-width='4' d='M22 27h15M31 21l7 6-7 6'/%3E%3C/svg%3E" rel='icon'/>
+<b:skin><![CDATA[
+:root{--bg:#F5F7FA;--card:#fff;--ink:#10233F;--line:#d5dde8}
+:root[data-mode=dark]{--bg:#0a1729;--card:#10233F;--ink:#F5F7FA;--line:#294367}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+a{color:inherit}img,video,iframe{max-width:100%}img{height:auto}
+.wrap{max-width:1040px;margin:auto;padding:0 18px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;gap:8px;align-items:center;font-weight:800;text-decoration:none;margin-right:auto}.brand svg{width:36px;height:36px}
+h1,h2,h3{line-height:1.15}h1{font-size:clamp(2.3rem,7vw,4.3rem);margin:0 0 12px;letter-spacing:-.03em}section{margin:56px 0}
+button,.btn{background:#FFB547;color:#10233F;border:0;border-radius:8px;padding:12px 18px;font:700 1rem system-ui;cursor:pointer;text-decoration:none;display:inline-block}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:1rem;margin:4px 0 12px}
+.hero,.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:start}
+.label{background:var(--card);border:2px dashed #00B8A9;border-radius:6px;padding:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.route{list-style:none;padding:0 0 0 26px;border-left:4px dotted #00B8A9;margin-left:8px}
+.route li{position:relative;margin-bottom:22px}.route li:before{content:'';position:absolute;left:-36px;top:5px;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#FFB547}
+footer{background:#10233F;color:#F5F7FA;padding:28px 0;margin-top:56px}
+:focus-visible{outline:3px solid #00B8A9;outline-offset:2px}
+#menu{width:100%}#menu .widget:not(.PageList),#menu .widget>h2,#menu .widget>h3,#menu .widget>.title{display:none}
+#menu ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:0;padding:0;font-size:.95rem}
+textarea{width:100%!important;max-width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+header{background:#10233F;color:#F5F7FA;position:sticky;top:0;z-index:5;border-bottom:3px solid #00B8A9}
+header .bar{flex-wrap:nowrap;gap:8px}
+.icon{background:transparent;color:inherit;border:1px solid #00B8A9;width:44px;height:44px;padding:0;font-size:1.3rem;flex:none}
+#drawer{position:fixed;top:0;bottom:0;right:0;width:min(300px,82vw);background:#10233F;color:#F5F7FA;padding:18px;overflow:auto;z-index:12;transform:translateX(100%);visibility:hidden;transition:.25s}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:11;display:none}
+.open #drawer{transform:none;visibility:visible}.open #shade{display:block}
+#close{display:block;margin-left:auto}
+#menu ul{flex-direction:column;gap:0;font-size:1.1rem}#menu li a{display:block;padding:14px 4px;border-bottom:1px solid #294367;text-decoration:none}
+.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;align-items:center;background:#10233F;color:#F5F7FA;border-radius:28px 28px 28px 4px;padding:28px 22px;margin:20px 0}
+.panel svg{width:100%}.road{stroke-dasharray:12 10;animation:go 1.6s linear infinite}@keyframes go{to{stroke-dashoffset:-22}}
+.svc{border-top:5px solid #00B8A9;border-radius:4px 4px 18px 18px}
+#book,#track{scroll-margin-top:90px;margin:32px 0}
+@media(prefers-reduced-motion:reduce){.road{animation:none}#drawer{transition:none}}
+]]></b:skin>
+<script>//<![CDATA[
+try{var m=localStorage.getItem('pb-mode')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-mode',m)}catch(e){}
+//]]></script>
+</head>
+<body>
+<header><div class='wrap bar'>
+<a class='brand' expr:href='data:blog.homepageUrl'><svg viewBox='0 0 64 64' aria-hidden='true'><path d='M32 2C19 2 9 12 9 25c0 16 23 37 23 37s23-21 23-37C55 12 45 2 32 2z' fill='#10233F' stroke='#00B8A9' stroke-width='3'/><path d='M18 17h28v20H18z' fill='#00B8A9'/><path d='M22 27h15M31 21l7 6-7 6' fill='none' stroke='#FFB547' stroke-width='4'/></svg>ParcelBridge Logistics</a>
+<button aria-label='Switch light or dark mode' class='icon' id='mode' type='button'>◐</button>
+<button aria-controls='drawer' aria-expanded='false' aria-label='Open menu' class='icon' id='open' type='button'>☰</button>
+</div></header>
+<div id='shade'></div>
+<nav aria-label='Pages' id='drawer'><button aria-label='Close menu' class='icon' id='close' type='button'>✕</button>
+<b:section id='menu' showaddelement='yes'>
+<b:widget id='PageList1' type='PageList' title='Pages' version='2' locked='false'/>
+</b:section>
+</nav>
+<main class='wrap'>
+<b:if cond='data:view.isHomepage'>
+<section class='panel'>
+<div><h1>From Pickup to Doorstep.</h1><p>We collect your parcel, or you drop it at our office, and we take it across our service areas in Ghana.</p><a class='btn' href='#book'>Request delivery</a></div>
+<svg aria-hidden='true' viewBox='0 0 320 220'><path class='road' d='M30 190C110 190 70 60 160 90S220 170 285 55' fill='none' stroke='#00B8A9' stroke-width='5'/><circle cx='30' cy='190' fill='#F5F7FA' r='10'/><path d='M285 8c-15 0-25 11-25 24 0 18 25 36 25 36s25-18 25-36c0-13-10-24-25-24z' fill='#FFB547'/><circle cx='285' cy='32' fill='#10233F' r='9'/><path d='M120 70l40-18 40 18-40 18z' fill='#ffd08a'/><path d='M120 70v45l40 19V88z' fill='#FFB547'/><path d='M200 70v45l-40 19V88z' fill='#e09a2f'/></svg>
+</section>
+<form class='label' id='track'><h2>Track parcel</h2><label for='tn'>Tracking number</label><input id='tn' required='required'/><button type='submit'>Track parcel</button><div aria-live='polite' id='result'> </div></form>
+<section><h2>What we do</h2><div class='two'>
+<div class='card svc'><h3>Pickup and delivery</h3><p>Our team collects the item from you and delivers it to your recipient.</p></div>
+<div class='card svc'><h3>Office drop-off</h3><p>Bring your parcel to our office and pay only the delivery fee.</p></div>
+<div class='card svc'><h3>Parcel tracking</h3><p>Check your shipment’s progress with its tracking number.</p></div>
+</div></section>
+<section class='two'>
+<div><h2>How your parcel travels</h2><ol class='route'><li><b>Book.</b> Choose pickup or office drop-off.</li><li><b>Hand over.</b> We collect it, or you bring it in.</li><li><b>On the way.</b> Follow each status update.</li><li><b>Delivered.</b> The recipient confirms receipt.</li></ol></div>
+<form class='card' id='calc'><h2>Delivery price</h2><label for='svc'>Service</label><select id='svc'><option value='COLLECT'>Collect from me</option><option value='DROPOFF'>I will drop off</option></select><label for='from'>From (pickup area or office area)</label><select id='from' required='required'><option value=''>Choose an area</option></select><label for='to'>To</label><select id='to' required='required'><option value=''>Choose an area</option></select><button type='submit'>Show price</button><p aria-live='polite' id='price'> </p></form>
+</section>
+<form class='label' id='book'><h2>Request a delivery</h2>
+<label for='b1'>Service</label><select id='b1' name='Service'><option>Pick up from me</option><option>I will drop off at your office</option></select>
+<label for='b2'>Your name</label><input id='b2' name='Sender' required='required'/>
+<label for='b3'>Your phone</label><input id='b3' name='Sender phone' required='required' type='tel'/>
+<label for='b4'>Pickup address (or “office drop-off”)</label><input id='b4' name='Pickup' required='required'/>
+<button id='loc' type='button'>📍 Add my pickup location</button>
+<input id='pin' name='Pickup map' type='hidden'/><p aria-live='polite' id='locmsg'> </p>
+<label for='b5'>Recipient name</label><input id='b5' name='Recipient' required='required'/>
+<label for='b6'>Recipient phone</label><input id='b6' name='Recipient phone' required='required' type='tel'/>
+<label for='b7'>Destination address</label><input id='b7' name='Destination' required='required'/>
+<label for='b9'>Destination map link (optional)</label><input id='b9' name='Destination map' placeholder='Paste a Google Maps link'/>
+<label for='b8'>What are you sending?</label><input id='b8' name='Item' required='required'/>
+<button type='submit'>Send request</button><p aria-live='polite' id='bmsg'> </p></form>
+</b:if>
+<b:section id='content' showaddelement='yes'>
+<b:widget id='Blog1' type='Blog' title='Posts' version='2' locked='true'>
+<b:includable id='main'>
+<b:if cond='!data:view.isHomepage'>
+<b:loop values='data:posts' var='post'><article><h2><a expr:href='data:post.url'><data:post.title/></a></h2><data:post.body/></article></b:loop>
+</b:if>
+</b:includable>
+</b:widget>
+</b:section>
+<div class='card' id='contact'>
+<b:section id='contactbox' showaddelement='yes'>
+<b:widget id='HTML1' type='HTML' title='Contact us' version='2' locked='false'>
+<b:widget-settings><b:widget-setting name='content'>To request a delivery, contact us.&lt;br/&gt;Phone: [add phone]&lt;br/&gt;Email: [add email]&lt;br/&gt;Office: [add address]&lt;br/&gt;Hours: [add business hours]</b:widget-setting></b:widget-settings>
+<b:includable id='main'><h2><data:title/></h2><p><data:content/></p></b:includable>
+</b:widget>
+</b:section>
+</div>
+</main>
+<footer><div class='wrap'><b>ParcelBridge Logistics</b><br/>From Pickup to Doorstep.</div></footer>
+<script>//<![CDATA[
+// Put your Render address here, e.g. 'https://your-app.onrender.com'
+var API='https://parcelbridge-api.onrender.com';
+var $=function(i){return document.getElementById(i)};
+$('mode').onclick=function(){var d=document.documentElement,m=d.getAttribute('data-mode')==='dark'?'light':'dark';d.setAttribute('data-mode',m);try{localStorage.setItem('pb-mode',m)}catch(e){}};
+function get(path,opts){return fetch(API+path,opts).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+if($('calc')){
+  if(!API){$('price').textContent='Online pricing is not available yet. Contact us for a price.';$('result').textContent='Online tracking is not available yet.'}
+  else get('/api/zones').then(function(z){['from','to'].forEach(function(id){z.forEach(function(x){$(id).add(new Option(x.name+', '+x.region,x.id))})})}).catch(function(){$('price').textContent='Areas could not load. Refresh to try again.'});
+  $('calc').onsubmit=function(e){e.preventDefault();if(!API)return;
+    get('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service:$('svc').value,originZoneId:$('from').value,destZoneId:$('to').value})})
+    .then(function(q){$('price').textContent=q.available?q.items.map(function(i){return i.label+': GH₵'+(i.pesewas/100).toFixed(2)}).join('. ')+'. Total: GH₵'+(q.totalPesewas/100).toFixed(2):q.reason}).catch(function(){$('price').textContent='Price could not load. Try again.'})};
+  $('track').onsubmit=function(e){e.preventDefault();if(!API)return;
+    get('/api/track/'+encodeURIComponent($('tn').value.trim())).then(function(o){var ul=document.createElement('ol');ul.className='route';o.history.concat(o.history.length?[]:[{status:o.status}]).forEach(function(h){var li=document.createElement('li');li.textContent=h.status.replace(/_/g,' ').toLowerCase()+(h.createdAt?', '+new Date(h.createdAt).toLocaleString():'');ul.appendChild(li)});$('result').replaceChildren(ul)})
+    .catch(function(s){$('result').textContent=s===404?'No parcel found. Check the number.':'Tracking could not load. Try again.'})};
+}
+// Business WhatsApp number, digits only, e.g. 233XXXXXXXXX
+var PHONE='233554500687';
+function drawer(o){document.body.classList.toggle('open',o);$('open').setAttribute('aria-expanded',o)}
+$('open').onclick=function(){drawer(true)};$('close').onclick=$('shade').onclick=function(){drawer(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')drawer(false)});
+if($('book'))$('book').onsubmit=function(e){e.preventDefault();
+  var f=e.target,btn=f.querySelector('[type=submit]'),m=$('bmsg'),d={};new FormData(f).forEach(function(v,k){d[k]=v});
+  btn.disabled=true;m.textContent='Sending. This can take a minute…';
+  get('/api/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){
+    var a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';a.textContent='Message support on WhatsApp';
+    a.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Hello ParcelBridge, my request number is '+r.reference);
+    f.reset();$('pin').value='';$('locmsg').textContent='';
+    m.replaceChildren('Request received. Your tracking number is '+r.reference+'. Save it. To share live location, open the chat, tap attach, then Location, then Share live location. ',document.createElement('br'),a);btn.disabled=false
+  }).catch(function(){m.textContent='Not sent. Check the phone numbers and try again, or message us on 0554500687.';btn.disabled=false})};
+if($('loc'))$('loc').onclick=function(){var m=$('locmsg');
+  if(!navigator.geolocation){m.textContent='Location is not supported on this device. Type your address instead.';return}
+  m.textContent='Finding your location…';
+  navigator.geolocation.getCurrentPosition(function(p){var u='https://www.google.com/maps?q='+p.coords.latitude+','+p.coords.longitude;$('pin').value=u;
+    var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent='Check it on the map';m.replaceChildren('Location added. ',a)},
+  function(){m.textContent='Location not added. Allow location access or type your address.'},{enableHighAccuracy:true,timeout:15000})};
+//]]></script>
+</body>
+</html>
